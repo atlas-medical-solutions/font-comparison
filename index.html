@@ -1,0 +1,140 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Font Comparator — Roboto / Noto / IBM Plex / Geist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Google Fonts links for the four families -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0c10; --card:#111218; --text:#e9eef5; --muted:#9aa5b1; --accent:#90caf9; }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:32px; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, IBM Plex Sans, Geist, Arial, sans-serif; }
+    h1 { font-size:28px; margin:0 0 20px; font-weight:700; letter-spacing:.2px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid #1d2030; border-radius:16px; padding:18px 16px; box-shadow: 0 1px 0 rgba(255,255,255,0.02) inset, 0 8px 32px rgba(0,0,0,0.35); }
+    .family { font-size:14px; letter-spacing:.4px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .row { border-top: 1px dashed #262a3a; padding-top:12px; margin-top:12px; }
+    .label { font-size:12px; color:var(--muted); margin-bottom:6px; }
+    .title { font-weight:700; font-size:40px; line-height:1.1; margin:0 0 6px; word-break:break-word; }
+    .text { font-weight:400; font-size:18px; line-height:1.55; margin:0 0 6px; }
+    .light { font-weight:300; font-size:18px; line-height:1.55; margin:0; }
+    .controls { margin: 0 0 20px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    input[type="range"]{ width:240px; }
+    .small { font-size:12px; color:var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    .note { margin-top: 6px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Font Comparator — Roboto / Noto Sans / IBM Plex Sans / Geist</h1>
+  <div class="controls">
+    <label>Title size: <input id="titleSize" type="range" min="24" max="72" value="40"></label>
+    <label>Body size: <input id="bodySize" type="range" min="14" max="24" value="18"></label>
+    <span class="small">Drag the sliders to preview sizes.</span>
+  </div>
+  <div class="grid">
+    <!-- Roboto -->
+    <section class="card" style="--ff:'Roboto', sans-serif;">
+      <div class="family">Roboto</div>
+      <div class="row" style="font-family: 'Roboto', sans-serif;">
+        <div class="label">Title — 700</div>
+        <div class="title" data-role="title">The quick brown fox jumps</div>
+        <div class="note">font-family: Roboto; font-weight:700</div>
+      </div>
+      <div class="row" style="font-family: 'Roboto', sans-serif;">
+        <div class="label">Text — 400</div>
+        <p class="text" data-role="text">Sphinx of black quartz, judge my vow. 1234567890 — &amp;?!</p>
+        <div class="note">font-weight:400</div>
+      </div>
+      <div class="row" style="font-family: 'Roboto', sans-serif;">
+        <div class="label">Light — 300</div>
+        <p class="light" data-role="light">Pack my box with five dozen liquor jugs.</p>
+        <div class="note">font-weight:300</div>
+      </div>
+    </section>
+
+    <!-- Noto Sans -->
+    <section class="card">
+      <div class="family">Noto Sans</div>
+      <div class="row" style="font-family: 'Noto Sans', sans-serif;">
+        <div class="label">Title — 700</div>
+        <div class="title" data-role="title">The quick brown fox jumps</div>
+        <div class="note">font-family: Noto Sans; font-weight:700</div>
+      </div>
+      <div class="row" style="font-family: 'Noto Sans', sans-serif;">
+        <div class="label">Text — 400</div>
+        <p class="text" data-role="text">Sphinx of black quartz, judge my vow. 1234567890 — &amp;?!</p>
+        <div class="note">font-weight:400</div>
+      </div>
+      <div class="row" style="font-family: 'Noto Sans', sans-serif;">
+        <div class="label">Light — 300</div>
+        <p class="light" data-role="light">Pack my box with five dozen liquor jugs.</p>
+        <div class="note">font-weight:300</div>
+      </div>
+    </section>
+
+    <!-- IBM Plex Sans -->
+    <section class="card">
+      <div class="family">IBM Plex Sans</div>
+      <div class="row" style="font-family: 'IBM Plex Sans', sans-serif;">
+        <div class="label">Title — 700</div>
+        <div class="title" data-role="title">The quick brown fox jumps</div>
+        <div class="note">font-family: IBM Plex Sans; font-weight:700</div>
+      </div>
+      <div class="row" style="font-family: 'IBM Plex Sans', sans-serif;">
+        <div class="label">Text — 400</div>
+        <p class="text" data-role="text">Sphinx of black quartz, judge my vow. 1234567890 — &amp;?!</p>
+        <div class="note">font-weight:400</div>
+      </div>
+      <div class="row" style="font-family: 'IBM Plex Sans', sans-serif;">
+        <div class="label">Light — 300</div>
+        <p class="light" data-role="light">Pack my box with five dozen liquor jugs.</p>
+        <div class="note">font-weight:300</div>
+      </div>
+    </section>
+
+    <!-- Geist -->
+    <section class="card">
+      <div class="family">Geist</div>
+      <div class="row" style="font-family: 'Geist', sans-serif;">
+        <div class="label">Title — 700</div>
+        <div class="title" data-role="title">The quick brown fox jumps</div>
+        <div class="note">font-family: Geist; font-weight:700</div>
+      </div>
+      <div class="row" style="font-family: 'Geist', sans-serif;">
+        <div class="label">Text — 400</div>
+        <p class="text" data-role="text">Sphinx of black quartz, judge my vow. 1234567890 — &amp;?!</p>
+        <div class="note">font-weight:400</div>
+      </div>
+      <div class="row" style="font-family: 'Geist', sans-serif;">
+        <div class="label">Light — 300</div>
+        <p class="light" data-role="light">Pack my box with five dozen liquor jugs.</p>
+        <div class="note">font-weight:300</div>
+      </div>
+    </section>
+  </div>
+
+  <p class="small" style="margin-top:24px">
+    Tip: This page pulls fonts from Google Fonts. If any sample doesn't render, check your network or try hard-reloading.
+  </p>
+
+  <script>
+    const titleSlider = document.getElementById('titleSize');
+    const bodySlider = document.getElementById('bodySize');
+    function applySizes(){
+      document.querySelectorAll('[data-role="title"]').forEach(el => el.style.fontSize = titleSlider.value + 'px');
+      document.querySelectorAll('[data-role="text"], [data-role="light"]').forEach(el => el.style.fontSize = bodySlider.value + 'px');
+    }
+    titleSlider.addEventListener('input', applySizes);
+    bodySlider.addEventListener('input', applySizes);
+    applySizes();
+  </script>
+</body>
+</html>
