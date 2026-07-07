@@ -1,140 +1,464 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Font Comparator — Roboto / Noto / IBM Plex / Geist</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Google Fonts links for the four families -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;700&display=swap" rel="stylesheet">
-  <style>
-    :root { --bg:#0b0c10; --card:#111218; --text:#e9eef5; --muted:#9aa5b1; --accent:#90caf9; }
-    * { box-sizing: border-box; }
-    body { margin:0; padding:32px; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, IBM Plex Sans, Geist, Arial, sans-serif; }
-    h1 { font-size:28px; margin:0 0 20px; font-weight:700; letter-spacing:.2px; }
-    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
-    .card { background:var(--card); border:1px solid #1d2030; border-radius:16px; padding:18px 16px; box-shadow: 0 1px 0 rgba(255,255,255,0.02) inset, 0 8px 32px rgba(0,0,0,0.35); }
-    .family { font-size:14px; letter-spacing:.4px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
-    .row { border-top: 1px dashed #262a3a; padding-top:12px; margin-top:12px; }
-    .label { font-size:12px; color:var(--muted); margin-bottom:6px; }
-    .title { font-weight:700; font-size:40px; line-height:1.1; margin:0 0 6px; word-break:break-word; }
-    .text { font-weight:400; font-size:18px; line-height:1.55; margin:0 0 6px; }
-    .light { font-weight:300; font-size:18px; line-height:1.55; margin:0; }
-    .controls { margin: 0 0 20px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
-    input[type="range"]{ width:240px; }
-    .small { font-size:12px; color:var(--muted); }
-    a { color: var(--accent); text-decoration: none; }
-    .note { margin-top: 6px; font-size: 12px; color: var(--muted); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cagnea product summary — what's live, what's building & testing, and what's on the wishlist.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cagnea — Product at a Glance">
+<meta property="og:description" content="Cagnea product summary — what's live, what's building & testing, and what's on the wishlist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%A9%BA%3C/text%3E%3C/svg%3E">
+<title>Cagnea — Product at a Glance</title>
+<style>
+  :root {
+    --paper:   #FAFCFB;
+    --surface: #FFFFFF;
+    --ink:     #13211F;
+    --muted:   #566A67;
+    --faint:   #8598954f;
+    --faint-s: #859895;
+    --line:    #E3ECE9;
+    --line-2:  #EFF4F2;
+    --accent:  #0E8B7C;
+    --accent-deep: #0A6055;
+    --accent-wash: #E9F4F1;
+    --shipped: #2E9E6A;
+    --build:   #C07C08;
+    --test:    #2E77B0;
+    --wish:    #7A6DAE;
+    --shadow:  0 1px 2px rgba(16,40,37,.04), 0 8px 28px rgba(16,40,37,.05);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:   #0C1615;
+      --surface: #12201E;
+      --ink:     #E9F0EE;
+      --muted:   #9DB1AD;
+      --faint:   #6b7e7b4a;
+      --faint-s: #6B7E7B;
+      --line:    #223330;
+      --line-2:  #1A2A28;
+      --accent:  #38C3B0;
+      --accent-deep: #86E2D5;
+      --accent-wash: #10302B;
+      --shipped: #52C089;
+      --build:   #E1A63C;
+      --test:    #5EA0D8;
+      --wish:    #AA98DC;
+      --shadow:  0 1px 2px rgba(0,0,0,.2), 0 10px 30px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper:#FAFCFB; --surface:#FFFFFF; --ink:#13211F; --muted:#566A67;
+    --faint:#8598954f; --faint-s:#859895; --line:#E3ECE9; --line-2:#EFF4F2;
+    --accent:#0E8B7C; --accent-deep:#0A6055; --accent-wash:#E9F4F1;
+    --shipped:#2E9E6A; --build:#C07C08; --test:#2E77B0; --wish:#7A6DAE;
+    --shadow:0 1px 2px rgba(16,40,37,.04), 0 8px 28px rgba(16,40,37,.05);
+  }
+  :root[data-theme="dark"] {
+    --paper:#0C1615; --surface:#12201E; --ink:#E9F0EE; --muted:#9DB1AD;
+    --faint:#6b7e7b4a; --faint-s:#6B7E7B; --line:#223330; --line-2:#1A2A28;
+    --accent:#38C3B0; --accent-deep:#86E2D5; --accent-wash:#10302B;
+    --shipped:#52C089; --build:#E1A63C; --test:#5EA0D8; --wish:#AA98DC;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 10px 30px rgba(0,0,0,.28);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) 24px 96px; }
+
+  .kicker {
+    font-family: var(--sans);
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding: 8px 0 34px; border-bottom: 1px solid var(--line); }
+  .hero .wordmark {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-family: var(--serif); font-size: 1.05rem; font-weight: 600;
+    letter-spacing: .01em; color: var(--ink); margin-bottom: 26px;
+  }
+  .hero .wordmark .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-wash); }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.3rem, 6.2vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+    margin: 0 0 .5rem;
+  }
+  .hero .lede { font-size: 1.12rem; color: var(--muted); max-width: 34ch; margin: 0 0 26px; }
+  .hero .meta {
+    font-family: var(--mono); font-size: .76rem; letter-spacing: .01em;
+    color: var(--faint-s); font-variant-numeric: tabular-nums;
+    display: flex; flex-wrap: wrap; gap: 6px 14px;
+  }
+  .hero .meta span { white-space: nowrap; }
+
+  .ecg { position: absolute; right: 0; top: 26px; width: min(46%, 260px); height: 84px; opacity: .9; pointer-events: none; }
+  .ecg path { fill: none; stroke: var(--accent); stroke-width: 1.6; opacity: .55; }
+  .ecg .lead {
+    stroke-dasharray: 620; stroke-dashoffset: 620;
+    animation: trace 3.4s ease-out .3s forwards;
+  }
+  @keyframes trace { to { stroke-dashoffset: 0; } }
+  @media (max-width: 560px) { .ecg { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .ecg .lead { animation: none; stroke-dashoffset: 0; } }
+
+  /* ---------- Section frame ---------- */
+  section { padding-top: 46px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .sec-head h2 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(1.55rem, 3.4vw, 2rem); letter-spacing: -.015em;
+    margin: .35rem 0 0; text-wrap: balance;
+  }
+  .sec-head .count {
+    font-family: var(--mono); font-size: .74rem; color: var(--faint-s);
+    font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 4px;
+  }
+
+  /* ---------- Shipped (themes) ---------- */
+  .themes { display: flex; flex-direction: column; gap: 2px; }
+  .theme {
+    display: grid; grid-template-columns: 148px 1fr; gap: 20px;
+    padding: 16px 0; border-top: 1px solid var(--line-2);
+  }
+  .theme:first-child { border-top: none; }
+  .theme .t-name {
+    font-weight: 600; font-size: .95rem; color: var(--ink);
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .theme .t-name .tick {
+    flex: none; width: 15px; height: 15px; border-radius: 50%;
+    background: color-mix(in srgb, var(--shipped) 16%, transparent);
+    display: inline-grid; place-items: center;
+  }
+  .theme .t-name .tick::after {
+    content: ""; width: 6px; height: 3px; margin-top: -1px;
+    border-left: 1.6px solid var(--shipped); border-bottom: 1.6px solid var(--shipped);
+    transform: rotate(-45deg);
+  }
+  .theme .t-items { color: var(--muted); font-size: .96rem; line-height: 1.55; margin: 1px 0 0; }
+  .theme .t-items.lead { margin-bottom: 9px; }
+  .theme ul.feat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .theme ul.feat li { position: relative; padding-left: 17px; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+  .theme ul.feat li::before {
+    content: ""; position: absolute; left: 3px; top: .58em;
+    width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: .55;
+  }
+  .theme ul.feat li b { color: var(--ink); font-weight: 600; }
+  .specs {
+    display: inline-block; margin: 5px 5px 0 0; padding: 2px 9px;
+    font-size: .82rem; color: var(--ink); background: var(--accent-wash);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    border-radius: 6px; line-height: 1.5;
+  }
+  @media (max-width: 560px) { .theme { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* ---------- Building cards ---------- */
+  .cards { display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 22px; box-shadow: var(--shadow);
+  }
+  .card .c-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .card h3 { font-family: var(--sans); font-size: 1.06rem; font-weight: 650; margin: 0; letter-spacing: -.01em; }
+  .card .c-desc { color: var(--muted); font-size: .94rem; margin: 6px 0 16px; }
+  .chip {
+    font-family: var(--sans); font-size: .66rem; font-weight: 700; letter-spacing: .09em;
+    text-transform: uppercase; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .chip.urgent { color: #fff; background: #C0463C; }
+  @media (prefers-color-scheme: dark){ .chip.urgent { background:#D65B50; color:#150606; } }
+  :root[data-theme="dark"] .chip.urgent { background:#D65B50; color:#150606; }
+  :root[data-theme="light"] .chip.urgent { background:#C0463C; color:#fff; }
+  .chip.high { color: var(--build); background: color-mix(in srgb, var(--build) 15%, transparent); }
+  .chip.testing { color: var(--test); background: color-mix(in srgb, var(--test) 15%, transparent); }
+  .card.slim .c-desc { margin-bottom: 12px; }
+
+  .meter { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .meter .track { flex: 1; height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 16%, transparent); overflow: hidden; }
+  .meter .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-deep)); }
+  .meter .pct { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 38px; text-align: right; }
+  .alongside { margin: 16px 0 0; font-size: .9rem; color: var(--muted); padding-left: 14px; border-left: 2px solid var(--line); }
+  .alongside b { color: var(--ink); font-weight: 600; }
+
+  .stages { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill {
+    font-size: .75rem; font-weight: 550; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); background: transparent;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill .led { width: 6px; height: 6px; border-radius: 50%; }
+  .pill.done .led   { background: var(--shipped); }
+  .pill.review .led { background: var(--build); }
+  .pill.test .led   { background: var(--test); }
+  .pill.queue .led  { background: var(--faint-s); }
+
+  /* ---------- Wishlist ---------- */
+  .wishlist { display: flex; flex-direction: column; gap: 30px; }
+  .wish-group h4 {
+    font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--faint-s); margin: 0 0 4px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .wish-group h4 .n { font-family: var(--mono); letter-spacing: 0; opacity: .8; }
+  .wish-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .wish-list li {
+    display: flex; align-items: center; gap: 11px;
+    padding: 10px 2px; border-top: 1px solid var(--line-2);
+    font-size: .95rem; color: var(--ink);
+  }
+  .wish-list li::before {
+    content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--wish); opacity: .7;
+  }
+  .wish-group.next .wish-list li { font-weight: 550; }
+  .wish-group.next .wish-list li::before { background: var(--accent); opacity: .9; }
+  .wish-group.ideas .wish-list li { color: var(--muted); }
+  @media (max-width: 560px) { .wish-list { grid-template-columns: 1fr; } }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--line); }
+  footer p { font-family: var(--mono); font-size: .74rem; color: var(--faint-s); margin: 0; line-height: 1.7; }
+  footer .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; }
+  footer .legend span { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans); font-size: .76rem; color: var(--muted); }
+  footer .legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+</style>
 </head>
 <body>
-  <h1>Font Comparator — Roboto / Noto Sans / IBM Plex Sans / Geist</h1>
-  <div class="controls">
-    <label>Title size: <input id="titleSize" type="range" min="24" max="72" value="40"></label>
-    <label>Body size: <input id="bodySize" type="range" min="14" max="24" value="18"></label>
-    <span class="small">Drag the sliders to preview sizes.</span>
-  </div>
-  <div class="grid">
-    <!-- Roboto -->
-    <section class="card" style="--ff:'Roboto', sans-serif;">
-      <div class="family">Roboto</div>
-      <div class="row" style="font-family: 'Roboto', sans-serif;">
-        <div class="label">Title — 700</div>
-        <div class="title" data-role="title">The quick brown fox jumps</div>
-        <div class="note">font-family: Roboto; font-weight:700</div>
-      </div>
-      <div class="row" style="font-family: 'Roboto', sans-serif;">
-        <div class="label">Text — 400</div>
-        <p class="text" data-role="text">Sphinx of black quartz, judge my vow. 1234567890 — &amp;?!</p>
-        <div class="note">font-weight:400</div>
-      </div>
-      <div class="row" style="font-family: 'Roboto', sans-serif;">
-        <div class="label">Light — 300</div>
-        <p class="light" data-role="light">Pack my box with five dozen liquor jugs.</p>
-        <div class="note">font-weight:300</div>
-      </div>
-    </section>
+<div class="wrap">
 
-    <!-- Noto Sans -->
-    <section class="card">
-      <div class="family">Noto Sans</div>
-      <div class="row" style="font-family: 'Noto Sans', sans-serif;">
-        <div class="label">Title — 700</div>
-        <div class="title" data-role="title">The quick brown fox jumps</div>
-        <div class="note">font-family: Noto Sans; font-weight:700</div>
-      </div>
-      <div class="row" style="font-family: 'Noto Sans', sans-serif;">
-        <div class="label">Text — 400</div>
-        <p class="text" data-role="text">Sphinx of black quartz, judge my vow. 1234567890 — &amp;?!</p>
-        <div class="note">font-weight:400</div>
-      </div>
-      <div class="row" style="font-family: 'Noto Sans', sans-serif;">
-        <div class="label">Light — 300</div>
-        <p class="light" data-role="light">Pack my box with five dozen liquor jugs.</p>
-        <div class="note">font-weight:300</div>
-      </div>
-    </section>
+  <header class="hero">
+    <svg class="ecg" viewBox="0 0 260 84" aria-hidden="true">
+      <path class="base" d="M0 46 L120 46" opacity=".18"></path>
+      <path class="lead" d="M0 46 L96 46 L108 46 L116 20 L126 66 L136 30 L146 46 L172 46 L182 42 L192 50 L206 46 L260 46"></path>
+    </svg>
+    <div class="wordmark"><span class="dot"></span> Cagnea</div>
+    <p class="kicker">Product snapshot</p>
+    <h1>Where the product stands</h1>
+    <p class="lede">Everything live, in build, and on the wishlist — read top to bottom in a minute.</p>
+    <div class="meta">
+      <span>Updated 6 Jul 2026</span>
+      <span>·</span>
+      <span>Source: Linear · atlasmedical</span>
+      <span>·</span>
+      <span>Maintained by product-tracker</span>
+    </div>
+  </header>
 
-    <!-- IBM Plex Sans -->
-    <section class="card">
-      <div class="family">IBM Plex Sans</div>
-      <div class="row" style="font-family: 'IBM Plex Sans', sans-serif;">
-        <div class="label">Title — 700</div>
-        <div class="title" data-role="title">The quick brown fox jumps</div>
-        <div class="note">font-family: IBM Plex Sans; font-weight:700</div>
+  <!-- ============ LIVE ============ -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <p class="kicker" style="color:var(--shipped)">Live in the product</p>
+        <h2>What clinicians use today</h2>
       </div>
-      <div class="row" style="font-family: 'IBM Plex Sans', sans-serif;">
-        <div class="label">Text — 400</div>
-        <p class="text" data-role="text">Sphinx of black quartz, judge my vow. 1234567890 — &amp;?!</p>
-        <div class="note">font-weight:400</div>
-      </div>
-      <div class="row" style="font-family: 'IBM Plex Sans', sans-serif;">
-        <div class="label">Light — 300</div>
-        <p class="light" data-role="light">Pack my box with five dozen liquor jugs.</p>
-        <div class="note">font-weight:300</div>
-      </div>
-    </section>
+      <span class="count">shipped</span>
+    </div>
 
-    <!-- Geist -->
-    <section class="card">
-      <div class="family">Geist</div>
-      <div class="row" style="font-family: 'Geist', sans-serif;">
-        <div class="label">Title — 700</div>
-        <div class="title" data-role="title">The quick brown fox jumps</div>
-        <div class="note">font-family: Geist; font-weight:700</div>
+    <div class="themes">
+      <div class="theme">
+        <div class="t-name"><span class="tick"></span>Core scribe</div>
+        <div class="t-items">
+          <p class="t-items lead">In production on <b>web and iOS</b>: session recording → transcript → AI-generated clinical note — the heart of the product.</p>
+          <ul class="feat">
+            <li><b>Voice-to-note</b> — record a visit and get a structured chart back: SOAP notes, MDM paragraphs, and discharge instructions.</li>
+            <li><b>Seven specialty note types</b> — the scribe adapts to the visit:
+              <span class="specs">General Practice (SOAP)</span>
+              <span class="specs">ER</span>
+              <span class="specs">ER (MDM-only)</span>
+              <span class="specs">Cardiology</span>
+              <span class="specs">Psychiatry</span>
+              <span class="specs">Colonoscopy</span>
+              <span class="specs">EGD / Upper GI</span>
+            </li>
+            <li><b>Re-evaluation</b> — refresh an existing note without re-recording the whole encounter.</li>
+            <li><b>Your formatting</b> — set HPI and format preferences once; every note follows them.</li>
+          </ul>
+        </div>
       </div>
-      <div class="row" style="font-family: 'Geist', sans-serif;">
-        <div class="label">Text — 400</div>
-        <p class="text" data-role="text">Sphinx of black quartz, judge my vow. 1234567890 — &amp;?!</p>
-        <div class="note">font-weight:400</div>
-      </div>
-      <div class="row" style="font-family: 'Geist', sans-serif;">
-        <div class="label">Light — 300</div>
-        <p class="light" data-role="light">Pack my box with five dozen liquor jugs.</p>
-        <div class="note">font-weight:300</div>
-      </div>
-    </section>
-  </div>
 
-  <p class="small" style="margin-top:24px">
-    Tip: This page pulls fonts from Google Fonts. If any sample doesn't render, check your network or try hard-reloading.
-  </p>
+      <div class="theme">
+        <div class="t-name"><span class="tick"></span>Web app</div>
+        <div class="t-items">
+          <ul class="feat">
+            <li><b>Labelled “New Session” start</b> — a clear call to action in place of the bare “+”, so first-timers know where to begin.</li>
+            <li><b>Chief Complaint at a glance</b> — condition, name, age and visit date merged into one unit, with an indicator when a key detail has been edited.</li>
+            <li><b>In-app microphone picker</b> — see the active mic and switch it without diving into browser settings.</li>
+            <li><b>Pre-session summary</b> — your specialty/prompt and format shown before you record, changeable inline.</li>
+            <li><b>Cleaner input &amp; feedback</b> — consolidated validation banner with inline field errors, readable toasts, refreshed colour theme, and clearer editor separation.</li>
+          </ul>
+        </div>
+      </div>
 
-  <script>
-    const titleSlider = document.getElementById('titleSize');
-    const bodySlider = document.getElementById('bodySize');
-    function applySizes(){
-      document.querySelectorAll('[data-role="title"]').forEach(el => el.style.fontSize = titleSlider.value + 'px');
-      document.querySelectorAll('[data-role="text"], [data-role="light"]').forEach(el => el.style.fontSize = bodySlider.value + 'px');
-    }
-    titleSlider.addEventListener('input', applySizes);
-    bodySlider.addEventListener('input', applySizes);
-    applySizes();
-  </script>
+      <div class="theme">
+        <div class="t-name"><span class="tick"></span>Mobile · iOS</div>
+        <div class="t-items">
+          <ul class="feat">
+            <li><b>Native iOS app</b> with native push notifications.</li>
+            <li><b>Offline recording</b> — capture a visit with no connection and save it for note generation later.</li>
+            <li><b>Interruption recovery</b> — resume a disrupted session after a crash or dead battery; nothing is lost.</li>
+            <li><b>Native audio &amp; CallKit</b> — proper audio-session handling and CallKit integration for reliable recording.</li>
+            <li><b>UI/UX polish pass</b> across the iOS experience.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="theme">
+        <div class="t-name"><span class="tick"></span>Reach &amp; quality</div>
+        <div class="t-items">
+          <ul class="feat">
+            <li><b>New marketing website</b> live.</li>
+            <li><b>Steady maintenance</b> — an ongoing stream of bug fixes and small UX refinements across web and iOS.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ON THE BENCH ============ -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <p class="kicker" style="color:var(--build)">Building &amp; testing</p>
+        <h2>On the bench right now</h2>
+      </div>
+      <span class="count">4 in flight</span>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="c-top">
+          <h3>White Label — MVSS</h3>
+          <span class="chip urgent">Urgent</span>
+        </div>
+        <p class="c-desc">A fully white-labelled Cagnea deployment for Mountain View Scribe Services — branding, app-store presence, and light-mode theming, all “powered by Cagnea”.</p>
+        <div class="meter">
+          <div class="track"><div class="fill" style="width:90%"></div></div>
+          <span class="pct">90%</span>
+        </div>
+        <div class="stages">
+          <span class="pill review"><span class="led"></span>1 in review</span>
+          <span class="pill done"><span class="led"></span>9 done</span>
+          <span class="pill" style="border-color:transparent;color:var(--faint-s)">Blocker: chart-deletion bug before launch</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="c-top">
+          <h3>Web App — Visual Refresh</h3>
+          <span class="chip high">High</span>
+        </div>
+        <p class="c-desc">The design overhaul behind most of what shipped above — most items are already live; the tail is closing out.</p>
+        <div class="meter">
+          <div class="track"><div class="fill" style="width:75%"></div></div>
+          <span class="pct">75%</span>
+        </div>
+        <div class="stages">
+          <span class="pill review"><span class="led"></span>Font revert in review</span>
+          <span class="pill queue"><span class="led"></span>1 design item queued</span>
+          <span class="pill done"><span class="led"></span>9 done</span>
+        </div>
+      </div>
+
+      <div class="card slim">
+        <div class="c-top">
+          <h3>Push to EHR — Chrome extension</h3>
+          <span class="chip testing">Testing</span>
+        </div>
+        <p class="c-desc">Send a completed Cagnea note straight into a web-based EHR — no copy-paste. Deployed to prod and under testing; first target is <b>Practice Fusion</b>.</p>
+        <div class="stages">
+          <span class="pill test"><span class="led"></span>In prod · validating</span>
+        </div>
+      </div>
+
+      <div class="card slim">
+        <div class="c-top">
+          <h3>Organizations &amp; Teams</h3>
+          <span class="chip testing">Testing</span>
+        </div>
+        <p class="c-desc">A doctor can create an organization and grant access to their scribes or assistants — a shared workspace with delegated recording and note work.</p>
+        <div class="stages">
+          <span class="pill test"><span class="led"></span>In testing</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="alongside">Alongside on the growth side: <b>Content &amp; Brand</b> and <b>Sales Messaging Templates</b> (planned) supporting the launch.</p>
+  </section>
+
+  <!-- ============ ON THE HORIZON ============ -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <p class="kicker" style="color:var(--wish)">Wishlist</p>
+        <h2>Where we’re headed</h2>
+      </div>
+      <span class="count">13 ideas</span>
+    </div>
+
+    <div class="wishlist">
+      <div class="wish-group next">
+        <h4>Next up <span class="n">· scoped &amp; buildable</span></h4>
+        <ul class="wish-list">
+          <li>Add to Encounter</li>
+          <li>Expanded “Update Note” menu</li>
+          <li>Billing Nudges</li>
+          <li>Tracked Changes / Version History</li>
+          <li>Subscription &amp; Onboarding</li>
+          <li>Admin Dashboard</li>
+        </ul>
+      </div>
+
+      <div class="wish-group ideas">
+        <h4>Ideas &amp; explorations</h4>
+        <ul class="wish-list">
+          <li>Image capture &amp; OCR in notes</li>
+          <li>Custom lab reference ranges</li>
+          <li>iPad layout</li>
+          <li>Apple Watch companion</li>
+          <li>Hardware companion device</li>
+          <li>Multi-language support</li>
+          <li>Org switcher &amp; per-org subdomains</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="legend">
+      <span><i style="background:var(--shipped)"></i>Done</span>
+      <span><i style="background:var(--build)"></i>In review</span>
+      <span><i style="background:var(--test)"></i>Testing</span>
+      <span><i style="background:var(--faint-s)"></i>Queued</span>
+    </div>
+    <p>Rolled up from Linear projects &amp; issues — shipped features grouped by theme, bug fixes aggregated, so the page stays a snapshot rather than a pile. Regenerate any time by asking the product-tracker agent to refresh it.</p>
+  </footer>
+
+</div>
+
 </body>
 </html>
